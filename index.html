@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vida Cristiana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════════════════
+       VARIABLES & RESET
+    ══════════════════════════════════════════ */
+    :root {
+      --bg-deep:      #07000f;
+      --bg-dark:      #0e0020;
+      --bg-card:      #150030;
+      --bg-card2:     #1a003a;
+      --purple-main:  #3B0764;
+      --purple-mid:   #5c0f9e;
+      --purple-light: #7c1fd4;
+      --gold:         #B8860B;
+      --gold-light:   #d4a017;
+      --gold-bright:  #f0c040;
+      --flame-red:    #cc2200;
+      --flame-orange: #e86820;
+      --flame-yellow: #f5c400;
+      --white-soft:   #f0eaf8;
+      --lavender:     #d8c8f0;
+      --text-body:    #cdb8e8;
+      --text-dim:     #9080b0;
+      --border:       rgba(184,134,11,0.25);
+      --border-glow:  rgba(184,134,11,0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-body);
+      font-family: 'Special Elite', 'Courier Prime', monospace;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* Grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ══════════════════════════════════════════
+       LOGO SVG
+    ══════════════════════════════════════════ */
+    .site-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .site-logo svg { width: 64px; height: auto; filter: drop-shadow(0 0 12px rgba(184,134,11,0.6)); }
+    .site-logo .logo-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(184,134,11,0.5);
+    }
+
+    /* ══════════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════════ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7,0,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 2px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--lavender);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--gold-bright);
+      border-color: var(--border-glow);
+      background: rgba(184,134,11,0.08);
+    }
+
+    /* ══════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 32px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* radial glow behind hero */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 60%, rgba(59,7,100,0.55) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 30% at 50% 30%, rgba(204,100,0,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-logo-wrap {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 32px;
+      animation: floatLogo 6s ease-in-out infinite;
+    }
+    .hero-logo-wrap svg {
+      width: 140px;
+      height: auto;
+      filter: drop-shadow(0 0 30px rgba(184,134,11,0.7)) drop-shadow(0 0 60px rgba(204,34,0,0.3));
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 900;
+      color: var(--white-soft);
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 0 40px rgba(184,134,11,0.4), 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-verse {
+      margin-top: 32px;
+      max-width: 560px;
+      font-size: 1.05rem;
+      color: var(--lavender);
+      font-style: italic;
+      position: relative;
+      z-index: 2;
+      border-left: 3px solid var(--gold);
+      padding-left: 20px;
+      text-align: left;
+    }
+
+    .hero-verse a {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      font-style: normal;
+    }
+    .hero-verse a:hover { color: var(--gold-bright); text-decoration: underline; }
+
+    .hero-scroll {
+      position: relative;
+      z-index: 2;
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-dim);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50%       { opacity: 1; }
+    }
+
+    /* ══════════════════════════════════════════
+       SECTION LAYOUT
+    ══════════════════════════════════════════ */
+    section {
+      padding: 80px 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      max-width: 100%;
+      padding: 80px 0;
+      background: rgba(21,0,48,0.6);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-full > .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .section-icon {
+      font-size: 2.4rem;
+      filter: drop-shadow(0 0 8px rgba(184,134,11,0.5));
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+    }
+
+    .section-title small {
+      display: block;
+      font-family: 'Special Elite', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .gold-rule {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 16px 0 40px;
+    }
+
+    /* ══════════════════════════════════════════
+       CARDS
+    ══════════════════════════════════════════ */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 20px rgba(184,134,11,0.1);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.8;
+    }
+
+    /* ══════════════════════════════════════════
+       BIBLE VERSE BLOCKS
+    ══════════════════════════════════════════ */
+    .verse-block {
+      background: rgba(59,7,100,0.3);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 4px 4px 0;
+      padding: 18px 22px;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .verse-block::before {
+      content: '\201C';
+      position: absolute;
+      top: -8px; left: 12px;
+      font-size: 3rem;
+      color: var(--gold);
+      opacity: 0.3;
+      font-family: 'Cinzel', serif;
+      line-height: 1;
+    }
+
+    .verse-text {
+      font-style: italic;
+      color: var(--lavender);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      padding-left: 8px;
+    }
+
+    .verse-ref a {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      padding: 2px 10px;
+      border: 1px solid rgba(184,134,11,0.4);
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+    .verse-ref a:hover {
+      background: rgba(184,134,11,0.15);
+      color: var(--gold-bright);
+    }
+
+    /* ══════════════════════════════════════════
+       TEACHING BLOCKS
+    ══════════════════════════════════════════ */
+    .teaching-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 32px;
+      margin-top: 16px;
+    }
+
+    .teaching-item {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(10,0,25,0.5);
+      transition: border-color 0.3s;
+    }
+    .teaching-item:hover { border-color: var(--border-glow); }
+
+    .teaching-item h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .teaching-item p { font-size: 0.87rem; color: var(--text-body); line-height: 1.8; }
+
+    /* ══════════════════════════════════════════
+       IDENTITY IN CHRIST — AFFIRMATION CARDS
+    ══════════════════════════════════════════ */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .identity-card {
+      background: linear-gradient(135deg, rgba(59,7,100,0.5) 0%, rgba(10,0,25,0.8) 100%);
+      border: 1px solid rgba(184,134,11,0.2);
+      border-radius: 6px;
+      padding: 22px 20px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .identity-card::after {
+      content: attr(data-number);
+      position: absolute;
+      right: 12px; bottom: 8px;
+      font-size: 3rem;
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      color: rgba(184,134,11,0.08);
+      line-height: 1;
+    }
+    .identity-card:hover {
+      border-color: var(--border-glow);
+      transform: scale(1.02);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .identity-card .ic-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .identity-card .ic-statement {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white-soft);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .identity-card .ic-verse {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--text-body);
+      line-height: 1.7;
+    }
+
+    .identity-card .ic-ref a {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(184,134,11,0.4);
+      transition: color 0.2s;
+    }
+    .identity-card .ic-ref a:hover { color: var(--gold-bright); }
+
+    /* ══════════════════════════════════════════
+       POOR & VULNERABLE SECTION
+    ══════════════════════════════════════════ */
+    .poor-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .pillar {
+      border-left: 3px solid var(--flame-orange);
+      padding: 18px 20px;
+      background: rgba(10,0,25,0.4);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .pillar h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pillar p { font-size: 0.86rem; color: var(--text-body); line-height: 1.8; }
+
+    /* ══════════════════════════════════════════
+       DISCIPLINE TABS
+    ══════════════════════════════════════════ */
+    .tabs-wrap { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+
+    .tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      background: rgba(10,0,25,0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-family: 'Special Elite', monospace;
+      font-size: 0.82rem;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      border-right: 1px solid var(--border);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover { background: rgba(184,134,11,0.1); color: var(--gold); }
+    .tab-btn.active {
+      background: rgba(59,7,100,0.6);
+      color: var(--gold-light);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .tab-pane {
+      display: none;
+      padding: 32px;
+      animation: fadeIn 0.3s ease;
+    }
+    .tab-pane.active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tab-pane h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+    .tab-pane p { font-size: 0.9rem; color: var(--text-body); line-height: 1.85; margin-bottom: 14px; }
+
+    /* ══════════════════════════════════════════
+       EXTERNAL LINKS BUTTONS
+    ══════════════════════════════════════════ */
+    .ext-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      background: rgba(59,7,100,0.4);
+      border: 1px solid var(--border-glow);
+      border-radius: 4px;
+      color: var(--gold-light);
+      font-family: 'Special Elite', monospace;
+      font-size: 0.85rem;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: all 0.25s;
+    }
+    .ext-btn:hover {
+      background: rgba(184,134,11,0.2);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    /* ══════════════════════════════════════════
+       SOCIAL DOCTRINE
+    ══════════════════════════════════════════ */
+    .social-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 700px) { .social-two-col { grid-template-columns: 1fr; } }
+
+    .principle-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .principle-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .principle-list li .pl-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      margin-top: 3px;
+    }
+    .principle-list li p { font-size: 0.87rem; color: var(--text-body); line-height: 1.75; }
+    .principle-list li strong { color: var(--lavender); }
+
+    /* ══════════════════════════════════════════
+       DECALOGUE SECTION
+    ══════════════════════════════════════════ */
+    .deca-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .deca-item {
+      display: flex;
+      gap: 14px;
+      padding: 16px 18px;
+      background: rgba(10,0,25,0.5);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      transition: border-color 0.2s;
+      align-items: flex-start;
+    }
+    .deca-item:hover { border-color: var(--border-glow); }
+
+    .deca-num {
+      flex-shrink: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold);
+      opacity: 0.5;
+      line-height: 1;
+      min-width: 26px;
+    }
+
+    .deca-text { font-size: 0.86rem; color: var(--text-body); line-height: 1.75; }
+    .deca-text strong { color: var(--lavender); display: block; margin-bottom: 4px; font-size: 0.92rem; }
+    .deca-text a.ver {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.73rem;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(184,134,11,0.4);
+    }
+    .deca-text a.ver:hover { color: var(--gold-bright); }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    footer {
+      background: rgba(7,0,15,0.95);
+      border-top: 1px solid var(--border);
+      padding: 48px 32px 32px;
+      text-align: center;
+    }
+
+    footer .footer-logo { margin: 0 auto 24px; }
+    footer .footer-logo svg { width: 60px; opacity: 0.7; }
+
+    footer p {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.9;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { color: var(--gold-bright); text-decoration: underline; }
+
+    footer .footer-divider {
+      width: 80px;
+      height: 1px;
+      background: var(--border);
+      margin: 20px auto;
+    }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (max-width: 600px) {
+      nav { padding: 12px 16px; }
+      section { padding: 60px 20px; }
+      .hero { padding: 80px 20px 60px; }
+      .hero-logo-wrap svg { width: 100px; }
+      .tab-pane { padding: 20px; }
+    }
+
+    /* ══════════════════════════════════════════
+       UTILITY
+    ══════════════════════════════════════════ */
+    .text-gold { color: var(--gold-light); }
+    .mb24 { margin-bottom: 24px; }
+    .mb40 { margin-bottom: 40px; }
+    .center { text-align: center; }
+
+    strong.highlight {
+      color: var(--gold-light);
+      font-style: normal;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      background: rgba(59,7,100,0.5);
+      border: 1px solid rgba(184,134,11,0.3);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Scroll animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav>
+    <a href="#inicio" class="site-logo">
+      <svg viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tree trunk -->
+        <rect x="36" y="60" width="8" height="28" fill="#B8860B" rx="2"/>
+        <!-- Tree canopy layers -->
+        <ellipse cx="40" cy="48" rx="28" ry="18" fill="#3B0764" opacity="0.9"/>
+        <ellipse cx="40" cy="36" rx="22" ry="16" fill="#5c0f9e" opacity="0.9"/>
+        <ellipse cx="40" cy="24" rx="16" ry="13" fill="#7c1fd4" opacity="0.9"/>
+        <!-- Cross overlay -->
+        <rect x="37" y="28" width="6" height="24" fill="#B8860B" opacity="0.9" rx="1"/>
+        <rect x="29" y="35" width="22" height="6" fill="#B8860B" opacity="0.9" rx="1"/>
+        <!-- Dove (stylized) -->
+        <ellipse cx="56" cy="18" rx="7" ry="4" fill="#f0eaf8" opacity="0.85" transform="rotate(-20 56 18)"/>
+        <path d="M62 15 Q68 10 66 17 Q63 16 62 15Z" fill="#f0eaf8" opacity="0.85"/>
+        <!-- Flame / Spirit glow at top -->
+        <ellipse cx="40" cy="10" rx="5" ry="8" fill="#e86820" opacity="0.7"/>
+        <ellipse cx="40" cy="10" rx="3" ry="6" fill="#f5c400" opacity="0.8"/>
+        <!-- Roots -->
+        <path d="M36 88 Q30 92 24 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M44 88 Q50 92 56 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M40 88 Q40 94 40 96" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+      <span class="logo-name">Vida Cristiana</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#identidad">🕊️ Identidad</a>
+      <a href="#disciplinas">📖 Disciplinas</a>
+      <a href="#etica">⚖️ Ética</a>
+      <a href="#vulnerables">🤲 Los Vulnerables</a>
+      <a href="#doctrina-social">🌿 Doctrina Social</a>
+      <a href="#decalogos">📜 Decálogos</a>
+      <a href="#anderson">🔗 Neil Anderson</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <div id="inicio" class="hero">
+    <div class="hero-logo-wrap">
+      <svg viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="36" y="60" width="8" height="28" fill="#B8860B" rx="2"/>
+        <ellipse cx="40" cy="48" rx="28" ry="18" fill="#3B0764" opacity="0.9"/>
+        <ellipse cx="40" cy="36" rx="22" ry="16" fill="#5c0f9e" opacity="0.9"/>
+        <ellipse cx="40" cy="24" rx="16" ry="13" fill="#7c1fd4" opacity="0.9"/>
+        <rect x="37" y="28" width="6" height="24" fill="#B8860B" opacity="0.9" rx="1"/>
+        <rect x="29" y="35" width="22" height="6" fill="#B8860B" opacity="0.9" rx="1"/>
+        <ellipse cx="56" cy="18" rx="7" ry="4" fill="#f0eaf8" opacity="0.85" transform="rotate(-20 56 18)"/>
+        <path d="M62 15 Q68 10 66 17 Q63 16 62 15Z" fill="#f0eaf8" opacity="0.85"/>
+        <ellipse cx="40" cy="10" rx="5" ry="8" fill="#e86820" opacity="0.7"/>
+        <ellipse cx="40" cy="10" rx="3" ry="6" fill="#f5c400" opacity="0.8"/>
+        <path d="M36 88 Q30 92 24 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M44 88 Q50 92 56 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M40 88 Q40 94 40 96" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <h1>Vida <span>Cristiana</span></h1>
+    <p class="hero-sub">Fundamentos · Ética · Identidad · Misión</p>
+
+    <div class="hero-verse">
+      «Como el árbol plantado junto a corrientes de aguas, que da su fruto en su tiempo, y su hoja no cae; y todo lo que hace, prosperará.»
+      <a href="https://www.biblegateway.com/passage/?search=Salmos+1%3A3&version=RVR1960" target="_blank" rel="noopener">— Salmos 1:3 · RVR1960 ↗</a>
+    </div>
+
+    <div class="hero-scroll">Explorar</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       1. IDENTIDAD EN CRISTO
+  ═══════════════════════════════════════════ -->
+  <div id="identidad" class="section-full">
+    <div class="inner">
+      <div class="section-header reveal">
+        <span class="section-icon">🕊️</span>
+        <div>
+          <div class="section-title">
+            Identidad en Cristo
+            <small>Quiénes somos según Dios</small>
+          </div>
+        </div>
+      </div>
+      <div class="gold-rule reveal"></div>
+
+      <p class="reveal mb40" style="max-width:750px; font-size:0.95rem; line-height:1.9;">
+        Una de las preguntas más profundas que el ser humano puede hacerse es: <strong class="highlight">«¿Quién soy yo?»</strong>
+        El Dr. Neil T. Anderson enseña que la respuesta no está en nuestro desempeño, apariencia o aprobación social,
+        sino en lo que Dios declara sobre nosotros en Su Palabra. Cuando ponemos nuestra fe en Cristo,
+        recibimos una <em>nueva identidad</em> — aceptados, seguros y con propósito eterno.
+      </p>
+
+      <div class="identity-grid reveal">
+
+        <div class="identity-card" data-number="I">
+          <div class="ic-label">Aceptación</div>
+          <div class="ic-statement">Soy hijo/a de Dios</div>
+          <div class="ic-verse">«A todos los que le recibieron, a los que creen en su nombre, les dio potestad de ser hechos hijos de Dios.»</div>
+          <div class="ic-ref"><a href="https://www.biblegateway.com/passage/?search=Juan+1%3A12&version=RVR1960" target="_blank" rel="noopener">Juan 1:12 ↗</a></div>
+        </div>
+
+        <div class="identity-card" data-number="II">
+          <div class="ic-label">Justificación</div>
+          <div class="ic-statement">Soy justificado por la fe</div>
+          <div class="ic-verse">«Justificados, pues, por la fe, tenemos paz para con Dios por medio de nuestro Señor Jesucristo.»</div>
+          <div class="ic-ref"><a href="https://www.biblegateway.com/passage/?search=Romanos+5%3A1&version=RVR1960" target="_blank" rel="noopener">Romanos 5:1 ↗</a></div>
+        </div>
+
+        <div class="identity-card" data-number="III">
+          <div class="ic-label">Libertad</div>
+          <div class="ic-statement">Soy libre de condenación</div>
+          <div class="ic-verse">«Ninguna condenación hay para los que están en Cristo Jesús.»</div>
+          <div class="ic-ref"><a href="https://www.biblegateway.com/passage/?search=Romanos+8%3A1&version=RVR1960" target="_blank" rel="noopener">Romanos 8:1 ↗</a></div>
+        </div>
+
+        <div class="identity-card" data-number="IV">
+          <div class="ic-label">Nueva Criatura</div>
+          <div class="ic-statement">Soy una nueva creación</div>
+          <div class="ic-verse">«De modo que si alguno está en Cristo, nueva criatura es; las cosas viejas pasaron; he aquí todas son hechas nuevas.»</div>
+          <div class="ic-ref"><a href="https://www.biblegateway.com/passage/?search=2+Corintios+5%3A17&version=RVR1960" target="_blank" rel="noopener">2 Corintios 5:17 ↗</a></div>
+        </div>
+
+        <div class="identity-card" data-number="V">
+          <div class="ic-label">Seguridad</div>
+          <div class="ic-statement">Soy sellado por el Espíritu</div>
+          <div class="ic-verse">«En él también vosotros, habiendo oído la palabra de verdad, el evangelio de vuestra salvación, y habiendo creído en él, fuisteis sellados con el Espíritu Santo de la promesa.»</div>
+          <div class="ic-ref"><a href="https://www.biblegateway.com/passage/?search=Efesios+1%3A13&version=RVR1960" target="_blank" rel="noopener">Efesios 1:13 ↗</a></div>
+        </div>
+
+        <div class="identity-card" data-number="VI">
+          <div class="ic-label">Propósito</div>
+          <div class="ic-statement">Soy obra maestra de Dios</div>
+          <div class="ic-verse">«Somos hechura suya, creados en Cristo Jesús para buenas obras, las cuales Dios preparó de antemano.»</div>
+          <div class="ic-ref"><a href="https://www.biblegateway.com/passage/?search=Efesios+2%3A10&version=RVR1960" target="_blank" rel="noopener">Efesios 2:10 ↗</a></div>
+        </div>
+
+        <div class="identity-card" data-number="VII">
+          <div class="ic-label">Misión</div>
+          <div class="ic-statement">Soy embajador de Cristo</div>
+          <div class="ic-verse">«Así que somos embajadores en nombre de Cristo, como si Dios rogase por medio de nosotros.»</div>
+          <div class="ic-ref"><a href="https://www.biblegateway.com/passage/?search=2+Corintios+5%3A20&version=RVR1960" target="_blank" rel="noopener">2 Corintios 5:20 ↗</a></div>
+        </div>
+
+        <div class="identity-card" data-number="VIII">
+          <div class="ic-label">Victoria</div>
+          <div class="ic-statement">Soy más que vencedor</div>
+          <div class="ic-verse">«Antes, en todas estas cosas somos más que vencedores por medio de aquel que nos amó.»</div>
+          <div class="ic-ref"><a href="https://www.biblegateway.com/passage/?search=Romanos+8%3A37&version=RVR1960" target="_blank" rel="noopener">Romanos 8:37 ↗</a></div>
+        </div>
+
+        <div class="identity-card" data-number="IX">
+          <div class="ic-label">Amor</div>
+          <div class="ic-statement">Nada me separa del amor de Dios</div>
+          <div class="ic-verse">«Ni la muerte, ni la vida, ni ángeles, ni principados… ni ninguna otra cosa creada nos podrá separar del amor de Dios.»</div>
+          <div class="ic-ref"><a href="https://www.biblegateway.com/passage/?search=Romanos+8%3A38-39&version=RVR1960" target="_blank" rel="noopener">Romanos 8:38-39 ↗</a></div>
+        </div>
+
+      </div>
+
+      <div class="verse-block reveal" style="margin-top:40px; max-width:680px;">
+        <p class="verse-text">«Mientras más reafirmas quién eres en Cristo, más comenzará tu comportamiento a reflejar tu verdadera identidad.»</p>
+        <div class="verse-ref"><span style="font-size:0.8rem; color:var(--text-dim);">— Dr. Neil T. Anderson, <em>Victoria sobre la Oscuridad</em></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       2. CINCO DISCIPLINAS
+  ═══════════════════════════════════════════ -->
+  <section id="disciplinas">
+    <div class="section-header reveal">
+      <span class="section-icon">📖</span>
+      <div>
+        <div class="section-title">
+          Cinco Disciplinas Fundamentales
+          <small>Pilares de una vida que honra a Dios</small>
+        </div>
+      </div>
+    </div>
+    <div class="gold-rule reveal"></div>
+
+    <p class="reveal mb40" style="max-width:750px; font-size:0.95rem; line-height:1.9;">
+      La vida cristiana requiere <strong class="highlight">intencionalidad y disciplina</strong>. No se trata de un mero ejercicio de hábitos religiosos,
+      sino de un compromiso profundo con Dios, Su Palabra y Su misión. Estas cinco disciplinas son los
+      pilares de una existencia que refleja el carácter de Cristo.
+    </p>
+
+    <div class="tabs-wrap reveal">
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="openTab(event,'tab-palabra')">📜 La Palabra</button>
+        <button class="tab-btn" onclick="openTab(event,'tab-comunion')">🤝 Comunión</button>
+        <button class="tab-btn" onclick="openTab(event,'tab-oracion')">🙏 Oración</button>
+        <button class="tab-btn" onclick="openTab(event,'tab-testimonio')">✝️ Testimonio</button>
+        <button class="tab-btn" onclick="openTab(event,'tab-sencillez')">🌿 Vida Sencilla</button>
+      </div>
+
+      <div id="tab-palabra" class="tab-pane active">
+        <h4>📜 La Palabra: Fundamento Inquebrantable</h4>
+        <p>El Salmo 1 presenta al justo como un árbol plantado junto a corrientes de aguas. Esta estabilidad y fecundidad provienen de una vida arraigada en la Palabra de Dios. La Escritura no es solo un libro de consulta, sino el <em>alimento diario del alma</em>.</p>
+        <div class="verse-block">
+          <p class="verse-text">«Nunca se apartará de tu boca este libro de la ley, sino que de día y de noche meditarás en él.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Josue+1%3A8&version=RVR1960" target="_blank" rel="noopener">Josué 1:8 · RVR1960 ↗</a></div>
+        </div>
+        <p>Cultivar un tiempo personal con la Palabra fortalece la fe, orienta las decisiones y moldea el carácter conforme a Cristo. Compartirla en comunidad amplifica su impacto y edifica al cuerpo de Cristo.</p>
+        <div class="verse-block">
+          <p class="verse-text">«Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=2+Timoteo+3%3A16&version=RVR1960" target="_blank" rel="noopener">2 Timoteo 3:16 · RVR1960 ↗</a></div>
+        </div>
+        <p><strong class="highlight">Desafío:</strong> Lee Salmo 1 cada mañana durante 7 días. Memoriza 2 Timoteo 3:16-17. Comparte con alguien lo que Dios te hable.</p>
+      </div>
+
+      <div id="tab-comunion" class="tab-pane">
+        <h4>🤝 La Comunión: El Calor de la Comunidad de Fe</h4>
+        <p>En Hechos 2:42-47 se nos presenta una iglesia que persevera en la enseñanza de los apóstoles, en la comunión, en el partimiento del pan y en las oraciones. La fe cristiana no se vive en aislamiento.</p>
+        <div class="verse-block">
+          <p class="verse-text">«Y perseveraban en la doctrina de los apóstoles, en la comunión unos con otros, en el partimiento del pan y en las oraciones.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Hechos+2%3A42&version=RVR1960" target="_blank" rel="noopener">Hechos 2:42 · RVR1960 ↗</a></div>
+        </div>
+        <p>La comunión auténtica implica abrir la vida a otros, dar y recibir apoyo, y participar activamente en la edificación mutua. Una comunidad amorosa es un poderoso testimonio del evangelio.</p>
+        <div class="verse-block">
+          <p class="verse-text">«Y considerémonos unos a otros para estimularnos al amor y a las buenas obras; no dejando de congregarnos.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Hebreos+10%3A24-25&version=RVR1960" target="_blank" rel="noopener">Hebreos 10:24-25 · RVR1960 ↗</a></div>
+        </div>
+        <p><strong class="highlight">Desafío:</strong> Ora por tres personas de tu comunidad. Participa en una actividad grupal. Envía un mensaje de ánimo esta semana.</p>
+      </div>
+
+      <div id="tab-oracion" class="tab-pane">
+        <h4>🙏 Oración y Adoración: Respirar la Presencia de Dios</h4>
+        <p>Jesús mismo buscaba momentos a solas para orar (Marcos 1:35), mostrando la necesidad vital de la comunión con el Padre. La oración y la adoración alinean nuestro corazón con el de Dios.</p>
+        <div class="verse-block">
+          <p class="verse-text">«Levantándose muy de mañana, siendo aún muy oscuro, salió y se fue a un lugar desierto, y allí oraba.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Marcos+1%3A35&version=RVR1960" target="_blank" rel="noopener">Marcos 1:35 · RVR1960 ↗</a></div>
+        </div>
+        <p>La adoración en espíritu y verdad no se limita a momentos de culto — es un estilo de vida. Orar con otros creyentes une el cuerpo de Cristo y testifica de nuestra dependencia del Señor.</p>
+        <div class="verse-block">
+          <p class="verse-text">«Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Filipenses+4%3A6&version=RVR1960" target="_blank" rel="noopener">Filipenses 4:6 · RVR1960 ↗</a></div>
+        </div>
+        <p><strong class="highlight">Desafío:</strong> Aparta 15 minutos diarios para la oración personal. Ora con otra persona al menos dos veces esta semana.</p>
+      </div>
+
+      <div id="tab-testimonio" class="tab-pane">
+        <h4>✝️ El Testimonio: Vidas que Proclaman a Cristo</h4>
+        <p>Pablo declara que somos embajadores de Cristo, llamados a proclamar el mensaje de la reconciliación. Compartir el evangelio es una extensión natural de una vida transformada.</p>
+        <div class="verse-block">
+          <p class="verse-text">«Así que, somos embajadores en nombre de Cristo, como si Dios rogase por medio de nosotros; os rogamos en nombre de Cristo: Reconciliaos con Dios.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=2+Corintios+5%3A20&version=RVR1960" target="_blank" rel="noopener">2 Corintios 5:20 · RVR1960 ↗</a></div>
+        </div>
+        <p>Al dar testimonio, no solo obedecemos la Gran Comisión, sino que participamos activamente en la expansión del Reino. El testimonio personal puede abrir corazones de forma que los argumentos solos no logran.</p>
+        <div class="verse-block">
+          <p class="verse-text">«Id, y haced discípulos a todas las naciones, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Mateo+28%3A19&version=RVR1960" target="_blank" rel="noopener">Mateo 28:19 · RVR1960 ↗</a></div>
+        </div>
+        <p><strong class="highlight">Desafío:</strong> Prepara en 3 minutos tu historia de cómo conociste a Cristo. Ora por tres personas no creyentes esta semana.</p>
+      </div>
+
+      <div id="tab-sencillez" class="tab-pane">
+        <h4>🌿 La Vida Sencilla: Libertad para el Reino</h4>
+        <p>Jesús enseña en Mateo 6 a no acumular tesoros en la tierra, sino a confiar en la provisión divina. Una vida sencilla libera tiempo y recursos para servir a Dios y a los demás.</p>
+        <div class="verse-block">
+          <p class="verse-text">«Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Mateo+6%3A33&version=RVR1960" target="_blank" rel="noopener">Mateo 6:33 · RVR1960 ↗</a></div>
+        </div>
+        <p>Miqueas 6:8 resume el llamado divino de manera simple y profunda. La vida sencilla no es empobrecimiento forzado, sino elección consciente de priorizar lo eterno sobre lo temporal.</p>
+        <div class="verse-block">
+          <p class="verse-text">«Oh hombre, él te ha declarado lo que es bueno, y qué pide Jehová de ti: solamente hacer justicia, y amar misericordia, y humillarte ante tu Dios.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Miqueas+6%3A8&version=RVR1960" target="_blank" rel="noopener">Miqueas 6:8 · RVR1960 ↗</a></div>
+        </div>
+        <p><strong class="highlight">Desafío:</strong> Elige un gasto o posesión que puedas eliminar para liberar recursos para el Reino. Practica un acto de justicia o misericordia cada día.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       3. ÉTICA CRISTIANA
+  ═══════════════════════════════════════════ -->
+  <div id="etica" class="section-full">
+    <div class="inner">
+      <div class="section-header reveal">
+        <span class="section-icon">⚖️</span>
+        <div>
+          <div class="section-title">
+            Ética Cristiana
+            <small>Principios para una vida íntegra</small>
+          </div>
+        </div>
+      </div>
+      <div class="gold-rule reveal"></div>
+
+      <div class="teaching-grid reveal">
+
+        <div class="teaching-item">
+          <h4>❤️ Amor al prójimo</h4>
+          <p>El amor no es un sentimiento pasivo sino una acción deliberada. Amarás a tu prójimo como a ti mismo — tratándolo con respeto, bondad y la misma consideración con la que deseas ser tratado.</p>
+          <div class="verse-block" style="margin-top:14px;">
+            <p class="verse-text">«Amarás a tu prójimo como a ti mismo.»</p>
+            <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Marcos+12%3A31&version=RVR1960" target="_blank" rel="noopener">Marcos 12:31 ↗</a></div>
+          </div>
+        </div>
+
+        <div class="teaching-item">
+          <h4>🕊️ Perdón y reconciliación</h4>
+          <p>El perdón es la columna vertebral de las relaciones sanas. Perdonar a quienes nos ofenden no es una debilidad, sino un acto de fortaleza espiritual que fluye de haber sido perdonados por Dios.</p>
+          <div class="verse-block" style="margin-top:14px;">
+            <p class="verse-text">«Sed benignos unos con otros, misericordiosos, perdonándoos unos a otros, como Dios también os perdonó.»</p>
+            <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Efesios+4%3A32&version=RVR1960" target="_blank" rel="noopener">Efesios 4:32 ↗</a></div>
+          </div>
+        </div>
+
+        <div class="teaching-item">
+          <h4>🗣️ Verdad y honestidad</h4>
+          <p>La integridad en el hablar es fundamental. Hablar siempre con la verdad y evitar la mentira no solo construye confianza con el prójimo, sino que refleja el carácter de Aquel que es la Verdad misma.</p>
+          <div class="verse-block" style="margin-top:14px;">
+            <p class="verse-text">«Desechando la mentira, hablad verdad cada uno con su prójimo; porque somos miembros los unos de los otros.»</p>
+            <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Efesios+4%3A25&version=RVR1960" target="_blank" rel="noopener">Efesios 4:25 ↗</a></div>
+          </div>
+        </div>
+
+        <div class="teaching-item">
+          <h4>🙏 Humildad</h4>
+          <p>La humildad no consiste en despreciarse a uno mismo, sino en tener una valoración correcta de sí y poner el bien del otro por encima del propio. Es el carácter esencial del discípulo de Cristo.</p>
+          <div class="verse-block" style="margin-top:14px;">
+            <p class="verse-text">«Antes bien con humildad, estimando cada uno a los demás como superiores a él mismo.»</p>
+            <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Filipenses+2%3A3&version=RVR1960" target="_blank" rel="noopener">Filipenses 2:3 ↗</a></div>
+          </div>
+        </div>
+
+        <div class="teaching-item">
+          <h4>🕯️ Integridad en todas las áreas</h4>
+          <p>Ser un ejemplo en palabra, conducta, amor, fe y pureza. La ética cristiana no se limita al ámbito religioso — abarca el hogar, el trabajo, las finanzas y las relaciones. Toda la vida pertenece a Dios.</p>
+          <div class="verse-block" style="margin-top:14px;">
+            <p class="verse-text">«Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.»</p>
+            <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Colosenses+3%3A23&version=RVR1960" target="_blank" rel="noopener">Colosenses 3:23 ↗</a></div>
+          </div>
+        </div>
+
+        <div class="teaching-item">
+          <h4>⚡ Control de las pasiones</h4>
+          <p>Controlar el enojo, los celos, la envidia y los excesos es señal de madurez espiritual. El Espíritu Santo produce en nosotros dominio propio — una de las marcas del carácter transformado.</p>
+          <div class="verse-block" style="margin-top:14px;">
+            <p class="verse-text">«Airaos, pero no pequéis; no se ponga el sol sobre vuestro enojo.»</p>
+            <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Efesios+4%3A26&version=RVR1960" target="_blank" rel="noopener">Efesios 4:26 ↗</a></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       4. LOS VULNERABLES
+  ═══════════════════════════════════════════ -->
+  <section id="vulnerables">
+    <div class="section-header reveal">
+      <span class="section-icon">🤲</span>
+      <div>
+        <div class="section-title">
+          El Trato hacia los Vulnerables
+          <small>Pobres · Extranjeros · Huérfanos · Viudas · Enfermos · Débiles</small>
+        </div>
+      </div>
+    </div>
+    <div class="gold-rule reveal"></div>
+
+    <p class="reveal mb40" style="max-width:750px; font-size:0.95rem; line-height:1.9;">
+      Uno de los temas más recurrentes en toda la Escritura es la actitud del pueblo de Dios hacia los más
+      vulnerables. La fe que no se expresa en <strong class="highlight">amor concreto al débil</strong> es una fe incompleta.
+      El trato hacia el pobre, el extranjero, el huérfano y la viuda no es una opción secundaria —
+      es parte del corazón mismo del evangelio.
+    </p>
+
+    <div class="poor-pillars reveal">
+
+      <div class="pillar">
+        <h4>🏠 Los pobres y necesitados</h4>
+        <p>Dios tiene una preferencia especial por los pobres. Jesús nació, vivió y murió en la pobreza, revelando su identificación con los excluidos. «El que se apiada del pobre presta al Señor.»</p>
+        <div class="verse-block" style="margin-top:14px;">
+          <p class="verse-text">«El Espíritu del Señor está sobre mí, por cuanto me ha ungido para dar buenas nuevas a los pobres.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Lucas+4%3A18&version=RVR1960" target="_blank" rel="noopener">Lucas 4:18 ↗</a></div>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <h4>🌍 Los extranjeros y forasteros</h4>
+        <p>Israel fue extranjero en Egipto, y Dios les ordenó tratar al forastero como a uno de ellos. El extranjero representa la oportunidad de mostrar el amor de Dios sin fronteras ni condiciones.</p>
+        <div class="verse-block" style="margin-top:14px;">
+          <p class="verse-text">«Al extranjero tratarás como al nativo de vosotros, y lo amarás como a ti mismo.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Levitico+19%3A34&version=RVR1960" target="_blank" rel="noopener">Levítico 19:34 ↗</a></div>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <h4>🧒 Los huérfanos</h4>
+        <p>A lo largo de la Biblia, Dios se revela como Padre de los huérfanos. Cuidar de los que no tienen padre o madre es una expresión directa de la paternidad divina actuando a través de Su pueblo.</p>
+        <div class="verse-block" style="margin-top:14px;">
+          <p class="verse-text">«Padre de huérfanos y defensor de viudas es Dios en su santa morada.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Salmos+68%3A5&version=RVR1960" target="_blank" rel="noopener">Salmos 68:5 ↗</a></div>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <h4>👵 Las viudas</h4>
+        <p>Las viudas representaban en el mundo antiguo a los más desprotegidos socialmente. El cuidado de las viudas es una marca de la religión pura ante Dios y una señal de justicia social genuina.</p>
+        <div class="verse-block" style="margin-top:14px;">
+          <p class="verse-text">«La religión pura y sin mácula delante de Dios el Padre es esta: visitar a los huérfanos y a las viudas en sus tribulaciones.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Santiago+1%3A27&version=RVR1960" target="_blank" rel="noopener">Santiago 1:27 ↗</a></div>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <h4>🏥 Los enfermos</h4>
+        <p>Jesús dedicó gran parte de su ministerio a sanar a los enfermos. Visitarlos, acompañarlos y orar por ellos es imitar directamente a Cristo. En el enfermo encontramos a Jesús mismo.</p>
+        <div class="verse-block" style="margin-top:14px;">
+          <p class="verse-text">«Estuve enfermo, y me visitasteis; en la cárcel, y vinisteis a mí.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Mateo+25%3A36&version=RVR1960" target="_blank" rel="noopener">Mateo 25:36 ↗</a></div>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <h4>💪 Los débiles y marginados</h4>
+        <p>Dios elige lo débil del mundo para confundir a los fuertes. Los marginados no son un objeto de asistencia, sino un lugar de encuentro con Cristo. Lo que hacemos a los pequeños, se lo hacemos a Él.</p>
+        <div class="verse-block" style="margin-top:14px;">
+          <p class="verse-text">«En cuanto lo hicisteis a uno de estos mis hermanos más pequeños, a mí lo hicisteis.»</p>
+          <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Mateo+25%3A40&version=RVR1960" target="_blank" rel="noopener">Mateo 25:40 ↗</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="verse-block reveal" style="margin-top:40px; max-width:700px; border-left-color: var(--flame-orange);">
+      <p class="verse-text">«He oído el clamor de mi pueblo... he visto su aflicción... y he descendido para librarlos.»</p>
+      <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Exodo+3%3A7&version=RVR1960" target="_blank" rel="noopener">Éxodo 3:7 · RVR1960 ↗</a></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       5. DOCTRINA SOCIAL
+  ═══════════════════════════════════════════ -->
+  <div id="doctrina-social" class="section-full">
+    <div class="inner">
+      <div class="section-header reveal">
+        <span class="section-icon">🌿</span>
+        <div>
+          <div class="section-title">
+            Doctrina Social de la Iglesia
+            <small>Fe en acción · Justicia · Solidaridad</small>
+          </div>
+        </div>
+      </div>
+      <div class="gold-rule reveal"></div>
+
+      <p class="reveal mb40" style="max-width:750px; font-size:0.95rem; line-height:1.9;">
+        La fe cristiana tiene implicaciones profundas para la vida en sociedad. El evangelio no solo transforma corazones individuales —
+        también llama a la Iglesia a ser agente de <strong class="highlight">justicia, misericordia y shalom</strong> en el mundo.
+        Estos principios, arraigados en la Escritura, guían la acción cristiana en la esfera pública.
+      </p>
+
+      <div class="social-two-col reveal">
+        <div>
+          <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin-bottom:24px; font-size:1rem; letter-spacing:0.05em;">Principios Fundamentales</h3>
+          <ul class="principle-list">
+            <li>
+              <div class="pl-num">1</div>
+              <p><strong>Dignidad humana:</strong> Todo ser humano, hecho a imagen de Dios (imago Dei), posee una dignidad sagrada e inalienable, independientemente de su condición social, origen o limitación.</p>
+            </li>
+            <li>
+              <div class="pl-num">2</div>
+              <p><strong>Bien común:</strong> La sociedad existe para posibilitar el florecimiento de todas las personas. Los creyentes deben buscar no solo el bien propio, sino el bien de la comunidad entera.</p>
+            </li>
+            <li>
+              <div class="pl-num">3</div>
+              <p><strong>Opción preferencial por los pobres:</strong> Dios tiene una preocupación especial por quienes son marginados. Esta no es una opción política, sino teológica — brota de la encarnación de Cristo.</p>
+            </li>
+            <li>
+              <div class="pl-num">4</div>
+              <p><strong>Solidaridad:</strong> Somos corresponsables unos de otros. La indiferencia ante el sufrimiento ajeno contradice el amor cristiano y refleja una fe superficial.</p>
+            </li>
+            <li>
+              <div class="pl-num">5</div>
+              <p><strong>Subsidiaridad:</strong> Las decisiones deben tomarse al nivel más cercano posible a las personas afectadas. La comunidad local tiene un papel irreemplazable en la atención al vulnerable.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-family:'Cinzel',serif; color:var(--gold-light); margin-bottom:24px; font-size:1rem; letter-spacing:0.05em;">Compromisos Prácticos</h3>
+          <ul class="principle-list">
+            <li>
+              <div class="pl-num">A</div>
+              <p><strong>Justicia estructural:</strong> No basta con asistir individualmente al pobre si se mantienen las estructuras que lo empobrecen. La iglesia debe denunciar las injusticias que marginan a los débiles.</p>
+            </li>
+            <li>
+              <div class="pl-num">B</div>
+              <p><strong>Trabajo digno:</strong> El trabajo es una vocación humana. Explotar trabajadores, retener salarios o mantener condiciones injustas clama al cielo. El trabajador merece un salario justo.</p>
+            </li>
+            <li>
+              <div class="pl-num">C</div>
+              <p><strong>Mayordomía de la creación:</strong> La tierra es del Señor. Cuidar el medio ambiente y los recursos naturales es un deber de los creyentes como administradores de lo que Dios ha creado.</p>
+            </li>
+            <li>
+              <div class="pl-num">D</div>
+              <p><strong>Paz y no-violencia:</strong> Los discípulos de Cristo son llamados a ser pacificadores. Esto implica resistir la violencia, promover el diálogo y trabajar activamente por la reconciliación.</p>
+            </li>
+            <li>
+              <div class="pl-num">E</div>
+              <p><strong>Evangelio integral:</strong> La misión de la iglesia abarca tanto el anuncio de la salvación como la transformación social. Palabra y obra van juntas — no pueden separarse sin mutilar el evangelio.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="verse-block reveal" style="margin-top:40px; max-width:680px;">
+        <p class="verse-text">«El salario que habéis defraudado a los obreros que han cosechado vuestras tierras, clama; y los clamores de los que habían segado han entrado en los oídos del Señor de los ejércitos.»</p>
+        <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Santiago+5%3A4&version=RVR1960" target="_blank" rel="noopener">Santiago 5:4 · RVR1960 ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       6. DECÁLOGOS Y MÁXIMAS
+  ═══════════════════════════════════════════ -->
+  <section id="decalogos">
+    <div class="section-header reveal">
+      <span class="section-icon">📜</span>
+      <div>
+        <div class="section-title">
+          Mandamientos y Máximas Prácticas
+          <small>Guías concretas para la vida cotidiana</small>
+        </div>
+      </div>
+    </div>
+    <div class="gold-rule reveal"></div>
+
+    <p class="reveal mb40" style="max-width:750px; font-size:0.95rem; line-height:1.9;">
+      La fe cristiana no es solo creer — es obedecer. Estos principios prácticos, extraídos de la enseñanza bíblica,
+      son guías concretas para las relaciones, la conducta y la vida con Dios. Cada versículo es clickeable
+      para leerlo completo en Bible Gateway (RVR1960).
+    </p>
+
+    <div class="deca-grid reveal">
+
+      <div class="deca-item">
+        <div class="deca-num">01</div>
+        <div class="deca-text">
+          <strong>Ama a tu prójimo como a ti mismo</strong>
+          Trátalo con respeto y bondad en toda circunstancia.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Marcos+12%3A31&version=RVR1960" target="_blank" rel="noopener">Marcos 12:31 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">02</div>
+        <div class="deca-text">
+          <strong>Trata a los demás como quieres que te traten</strong>
+          La Regla de Oro es el resumen de la ley y los profetas.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Mateo+7%3A12&version=RVR1960" target="_blank" rel="noopener">Mateo 7:12 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">03</div>
+        <div class="deca-text">
+          <strong>Perdona setenta veces siete</strong>
+          El perdón no es un sentimiento, es una decisión de la voluntad.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Mateo+18%3A22&version=RVR1960" target="_blank" rel="noopener">Mateo 18:22 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">04</div>
+        <div class="deca-text">
+          <strong>Sé generoso con el que tiene necesidad</strong>
+          La generosidad no es opcional — es la marca del corazón regenerado.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Lucas+3%3A11&version=RVR1960" target="_blank" rel="noopener">Lucas 3:11 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">05</div>
+        <div class="deca-text">
+          <strong>No juzgues — comprende y ayuda</strong>
+          Antes de juzgar, busca entender la historia del otro.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Mateo+7%3A1&version=RVR1960" target="_blank" rel="noopener">Mateo 7:1 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">06</div>
+        <div class="deca-text">
+          <strong>Ama a tus enemigos y ora por ellos</strong>
+          Este mandamiento distingue radicalmente la ética cristiana.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Mateo+5%3A44&version=RVR1960" target="_blank" rel="noopener">Mateo 5:44 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">07</div>
+        <div class="deca-text">
+          <strong>Habla siempre con la verdad</strong>
+          La honestidad es la base de la confianza y el reflejo del carácter de Dios.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Efesios+4%3A25&version=RVR1960" target="_blank" rel="noopener">Efesios 4:25 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">08</div>
+        <div class="deca-text">
+          <strong>Sé agradecido en todo</strong>
+          La gratitud es la actitud del alma que reconoce que todo es gracia.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=1+Tesalonicenses+5%3A18&version=RVR1960" target="_blank" rel="noopener">1 Tesalonicenses 5:18 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">09</div>
+        <div class="deca-text">
+          <strong>No te canses de hacer el bien</strong>
+          A su tiempo segaremos si no desmayamos.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Galatas+6%3A9&version=RVR1960" target="_blank" rel="noopener">Gálatas 6:9 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">10</div>
+        <div class="deca-text">
+          <strong>Haz justicia, ama misericordia, camina humilde</strong>
+          El resumen más completo de la vida cristiana en tres verbos.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Miqueas+6%3A8&version=RVR1960" target="_blank" rel="noopener">Miqueas 6:8 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">11</div>
+        <div class="deca-text">
+          <strong>Lleva las cargas de los demás</strong>
+          La solidaridad es la expresión práctica del amor cristiano en comunidad.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Galatas+6%3A2&version=RVR1960" target="_blank" rel="noopener">Gálatas 6:2 ↗</a>
+        </div>
+      </div>
+
+      <div class="deca-item">
+        <div class="deca-num">12</div>
+        <div class="deca-text">
+          <strong>Vence el mal con el bien</strong>
+          La respuesta cristiana al mal no es la venganza sino la redención.
+          <br><a class="ver" href="https://www.biblegateway.com/passage/?search=Romanos+12%3A21&version=RVR1960" target="_blank" rel="noopener">Romanos 12:21 ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       7. NEIL ANDERSON — RECURSOS
+  ═══════════════════════════════════════════ -->
+  <div id="anderson" class="section-full">
+    <div class="inner">
+      <div class="section-header reveal">
+        <span class="section-icon">🔗</span>
+        <div>
+          <div class="section-title">
+            Dr. Neil T. Anderson — Recursos
+            <small>Libertad en Cristo · Victoria sobre la Oscuridad</small>
+          </div>
+        </div>
+      </div>
+      <div class="gold-rule reveal"></div>
+
+      <div class="cards-grid reveal">
+
+        <div class="card">
+          <span class="card-icon">📗</span>
+          <h3>Victoria sobre la Oscuridad</h3>
+          <p>El libro fundamental de Anderson sobre la identidad en Cristo. Explica cómo una comprensión correcta de quiénes somos en Dios es la base para una vida cristiana libre, victoriosa y fructífera.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">⛓️</span>
+          <h3>Rompiendo las Cadenas</h3>
+          <p>Una guía práctica para encontrar libertad espiritual, derribar fortalezas mentales y caminar en la victoria que Cristo ya ganó. Incluye los «Pasos hacia la Libertad en Cristo».</p>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">☀️</span>
+          <h3>Diariamente en Cristo</h3>
+          <p>Devocional de 365 días con meditaciones centradas en la identidad en Cristo. Una poderosa herramienta para renovar la mente diariamente con las verdades de la Palabra de Dios.</p>
+        </div>
+
+      </div>
+
+      <div class="ext-links reveal" style="margin-top:40px;">
+
+        <a class="ext-btn" href="https://www.freedominchrist.com" target="_blank" rel="noopener">
+          🌐 Freedom in Christ (Inglés) ↗
+        </a>
+
+        <a class="ext-btn" href="https://ficla.org" target="_blank" rel="noopener">
+          🇲🇽 Libertad en Cristo — Latinoamérica ↗
+        </a>
+
+        <a class="ext-btn" href="https://www.biblegateway.com/devotionals/daily-in-christ/" target="_blank" rel="noopener">
+          📅 Daily in Christ (Devocional en línea) ↗
+        </a>
+
+        <a class="ext-btn" href="https://ficla.org/devocional-diariamente-en-cristo/" target="_blank" rel="noopener">
+          🕊️ Diariamente en Cristo (Español) ↗
+        </a>
+
+        <a class="ext-btn" href="https://www.biblegateway.com" target="_blank" rel="noopener">
+          📖 Bible Gateway — RVR1960 ↗
+        </a>
+
+      </div>
+
+      <div class="verse-block reveal" style="margin-top:40px; max-width:680px;">
+        <p class="verse-text">«Y conoceréis la verdad, y la verdad os hará libres.»</p>
+        <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Juan+8%3A32&version=RVR1960" target="_blank" rel="noopener">Juan 8:32 · RVR1960 ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-logo">
+      <svg viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="36" y="60" width="8" height="28" fill="#B8860B" rx="2"/>
+        <ellipse cx="40" cy="48" rx="28" ry="18" fill="#3B0764" opacity="0.9"/>
+        <ellipse cx="40" cy="36" rx="22" ry="16" fill="#5c0f9e" opacity="0.9"/>
+        <ellipse cx="40" cy="24" rx="16" ry="13" fill="#7c1fd4" opacity="0.9"/>
+        <rect x="37" y="28" width="6" height="24" fill="#B8860B" opacity="0.9" rx="1"/>
+        <rect x="29" y="35" width="22" height="6" fill="#B8860B" opacity="0.9" rx="1"/>
+        <ellipse cx="56" cy="18" rx="7" ry="4" fill="#f0eaf8" opacity="0.85" transform="rotate(-20 56 18)"/>
+        <path d="M62 15 Q68 10 66 17 Q63 16 62 15Z" fill="#f0eaf8" opacity="0.85"/>
+        <ellipse cx="40" cy="10" rx="5" ry="8" fill="#e86820" opacity="0.7"/>
+        <ellipse cx="40" cy="10" rx="3" ry="6" fill="#f5c400" opacity="0.8"/>
+        <path d="M36 88 Q30 92 24 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M44 88 Q50 92 56 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M40 88 Q40 94 40 96" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <p style="font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold-light); margin-bottom:12px; letter-spacing:0.08em;">Vida Cristiana</p>
+    <p>Fundamentos · Ética · Identidad · Misión</p>
+
+    <div class="footer-divider"></div>
+
+    <p>
+      Todos los versículos bíblicos en <strong>Reina-Valera 1960</strong> (RVR1960).
+      Los enlaces a los textos bíblicos abren en <a href="https://www.biblegateway.com" target="_blank" rel="noopener">Bible Gateway</a>.
+      Recursos sobre identidad en Cristo basados en las enseñanzas del Dr. Neil T. Anderson
+      (<a href="https://www.freedominchrist.com" target="_blank" rel="noopener">Freedom in Christ Ministries</a>).
+    </p>
+
+    <div class="footer-divider"></div>
+
+    <p style="font-size:0.72rem; opacity:0.5;">
+      «La esperanza de crecer, de significación y de realización como cristiano<br>
+      se basa en entender quiénes realmente somos — específicamente nuestro ser en Cristo como hijos de Dios.»<br>
+      <em>— Neil T. Anderson</em>
+    </p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    // Tab system
+    function openTab(evt, id) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

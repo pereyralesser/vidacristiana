@@ -66,7 +66,7 @@
       gap: 8px;
       text-decoration: none;
     }
-    .site-logo svg { width: 64px; height: auto; filter: drop-shadow(0 0 12px rgba(184,134,11,0.6)); }
+    .site-logo svg { width: 52px; height: auto; filter: drop-shadow(0 0 12px rgba(184,134,11,0.6)); }
     .site-logo .logo-name {
       font-family: 'Cinzel', serif;
       font-size: 1.05rem;
@@ -150,7 +150,7 @@
       animation: floatLogo 6s ease-in-out infinite;
     }
     .hero-logo-wrap svg {
-      width: 140px;
+      width: 130px;
       height: auto;
       filter: drop-shadow(0 0 30px rgba(184,134,11,0.7)) drop-shadow(0 0 60px rgba(204,34,0,0.3));
     }
@@ -779,26 +779,56 @@
   ═══════════════════════════════════════════ -->
   <nav>
     <a href="#inicio" class="site-logo">
-      <svg viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Tree trunk -->
-        <rect x="36" y="60" width="8" height="28" fill="#B8860B" rx="2"/>
-        <!-- Tree canopy layers -->
-        <ellipse cx="40" cy="48" rx="28" ry="18" fill="#3B0764" opacity="0.9"/>
-        <ellipse cx="40" cy="36" rx="22" ry="16" fill="#5c0f9e" opacity="0.9"/>
-        <ellipse cx="40" cy="24" rx="16" ry="13" fill="#7c1fd4" opacity="0.9"/>
-        <!-- Cross overlay -->
-        <rect x="37" y="28" width="6" height="24" fill="#B8860B" opacity="0.9" rx="1"/>
-        <rect x="29" y="35" width="22" height="6" fill="#B8860B" opacity="0.9" rx="1"/>
-        <!-- Dove (stylized) -->
-        <ellipse cx="56" cy="18" rx="7" ry="4" fill="#f0eaf8" opacity="0.85" transform="rotate(-20 56 18)"/>
-        <path d="M62 15 Q68 10 66 17 Q63 16 62 15Z" fill="#f0eaf8" opacity="0.85"/>
-        <!-- Flame / Spirit glow at top -->
-        <ellipse cx="40" cy="10" rx="5" ry="8" fill="#e86820" opacity="0.7"/>
-        <ellipse cx="40" cy="10" rx="3" ry="6" fill="#f5c400" opacity="0.8"/>
-        <!-- Roots -->
-        <path d="M36 88 Q30 92 24 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-        <path d="M44 88 Q50 92 56 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-        <path d="M40 88 Q40 94 40 96" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="shieldG" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#5c0f9e"/>
+            <stop offset="100%" stop-color="#1A0033"/>
+          </linearGradient>
+          <linearGradient id="crossG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0c040"/>
+            <stop offset="100%" stop-color="#B8860B"/>
+          </linearGradient>
+          <radialGradient id="glowG" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#9B30E8" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <radialGradient id="flameG" cx="50%" cy="80%" r="50%">
+            <stop offset="0%" stop-color="#fff8c0"/>
+            <stop offset="40%" stop-color="#f5c400"/>
+            <stop offset="80%" stop-color="#e86820"/>
+            <stop offset="100%" stop-color="#cc2200" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="goldGlowG" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="1.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Shield -->
+        <path d="M60 8 L100 22 L100 72 Q100 105 60 128 Q20 105 20 72 L20 22 Z"
+              fill="url(#shieldG)" stroke="#B8860B" stroke-width="1.5"/>
+        <path d="M60 16 L93 27 L93 70 Q93 99 60 119 Q27 99 27 70 L27 27 Z"
+              fill="url(#glowG)" stroke="#d4a017" stroke-width="0.8" stroke-opacity="0.5"/>
+        <!-- Cross -->
+        <rect x="56.5" y="28" width="7" height="72" rx="2" fill="url(#crossG)" filter="url(#goldGlowG)"/>
+        <rect x="36" y="52" width="48" height="7" rx="2" fill="url(#crossG)" filter="url(#goldGlowG)"/>
+        <rect x="58.5" y="28" width="2.5" height="72" rx="1" fill="#f0c040" opacity="0.4"/>
+        <rect x="36" y="53.5" width="48" height="2.5" rx="1" fill="#f0c040" opacity="0.4"/>
+        <!-- Dove -->
+        <ellipse cx="60" cy="55" rx="9" ry="5.5" fill="white" opacity="0.92" transform="rotate(-10 60 55)"/>
+        <path d="M52 50 Q58 43 66 47 Q61 52 54 52 Z" fill="white" opacity="0.85"/>
+        <circle cx="68" cy="50" r="4" fill="#f5f0ff"/>
+        <path d="M72 49 L76 50.5 L72 52 Z" fill="#d4a017"/>
+        <circle cx="69.5" cy="49.5" r="1" fill="#1a003a"/>
+        <!-- Flame -->
+        <ellipse cx="60" cy="26" rx="5" ry="9" fill="url(#flameG)"/>
+        <ellipse cx="60" cy="27" rx="2.5" ry="5.5" fill="#fff8c0" opacity="0.8"/>
+        <ellipse cx="60" cy="28" rx="1" ry="3" fill="white" opacity="0.9"/>
+        <!-- Corner decorations -->
+        <circle cx="40" cy="35" r="2" fill="#B8860B" opacity="0.4"/>
+        <circle cx="80" cy="35" r="2" fill="#B8860B" opacity="0.4"/>
+        <path d="M37 90 Q44 95 40 102" stroke="#B8860B" stroke-width="0.8" stroke-opacity="0.4" fill="none" stroke-linecap="round"/>
+        <path d="M83 90 Q76 95 80 102" stroke="#B8860B" stroke-width="0.8" stroke-opacity="0.4" fill="none" stroke-linecap="round"/>
       </svg>
       <span class="logo-name">Vida Cristiana</span>
     </a>
@@ -810,7 +840,6 @@
       <a href="#vulnerables">🤲 Los Vulnerables</a>
       <a href="#doctrina-social">🌿 Doctrina Social</a>
       <a href="#decalogos">📜 Decálogos</a>
-      <a href="#anderson">🔗 Neil Anderson</a>
     </div>
   </nav>
 
@@ -819,20 +848,56 @@
   ═══════════════════════════════════════════ -->
   <div id="inicio" class="hero">
     <div class="hero-logo-wrap">
-      <svg viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="36" y="60" width="8" height="28" fill="#B8860B" rx="2"/>
-        <ellipse cx="40" cy="48" rx="28" ry="18" fill="#3B0764" opacity="0.9"/>
-        <ellipse cx="40" cy="36" rx="22" ry="16" fill="#5c0f9e" opacity="0.9"/>
-        <ellipse cx="40" cy="24" rx="16" ry="13" fill="#7c1fd4" opacity="0.9"/>
-        <rect x="37" y="28" width="6" height="24" fill="#B8860B" opacity="0.9" rx="1"/>
-        <rect x="29" y="35" width="22" height="6" fill="#B8860B" opacity="0.9" rx="1"/>
-        <ellipse cx="56" cy="18" rx="7" ry="4" fill="#f0eaf8" opacity="0.85" transform="rotate(-20 56 18)"/>
-        <path d="M62 15 Q68 10 66 17 Q63 16 62 15Z" fill="#f0eaf8" opacity="0.85"/>
-        <ellipse cx="40" cy="10" rx="5" ry="8" fill="#e86820" opacity="0.7"/>
-        <ellipse cx="40" cy="10" rx="3" ry="6" fill="#f5c400" opacity="0.8"/>
-        <path d="M36 88 Q30 92 24 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-        <path d="M44 88 Q50 92 56 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-        <path d="M40 88 Q40 94 40 96" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="shieldG" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#5c0f9e"/>
+            <stop offset="100%" stop-color="#1A0033"/>
+          </linearGradient>
+          <linearGradient id="crossG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0c040"/>
+            <stop offset="100%" stop-color="#B8860B"/>
+          </linearGradient>
+          <radialGradient id="glowG" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#9B30E8" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <radialGradient id="flameG" cx="50%" cy="80%" r="50%">
+            <stop offset="0%" stop-color="#fff8c0"/>
+            <stop offset="40%" stop-color="#f5c400"/>
+            <stop offset="80%" stop-color="#e86820"/>
+            <stop offset="100%" stop-color="#cc2200" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="goldGlowG" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="1.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Shield -->
+        <path d="M60 8 L100 22 L100 72 Q100 105 60 128 Q20 105 20 72 L20 22 Z"
+              fill="url(#shieldG)" stroke="#B8860B" stroke-width="1.5"/>
+        <path d="M60 16 L93 27 L93 70 Q93 99 60 119 Q27 99 27 70 L27 27 Z"
+              fill="url(#glowG)" stroke="#d4a017" stroke-width="0.8" stroke-opacity="0.5"/>
+        <!-- Cross -->
+        <rect x="56.5" y="28" width="7" height="72" rx="2" fill="url(#crossG)" filter="url(#goldGlowG)"/>
+        <rect x="36" y="52" width="48" height="7" rx="2" fill="url(#crossG)" filter="url(#goldGlowG)"/>
+        <rect x="58.5" y="28" width="2.5" height="72" rx="1" fill="#f0c040" opacity="0.4"/>
+        <rect x="36" y="53.5" width="48" height="2.5" rx="1" fill="#f0c040" opacity="0.4"/>
+        <!-- Dove -->
+        <ellipse cx="60" cy="55" rx="9" ry="5.5" fill="white" opacity="0.92" transform="rotate(-10 60 55)"/>
+        <path d="M52 50 Q58 43 66 47 Q61 52 54 52 Z" fill="white" opacity="0.85"/>
+        <circle cx="68" cy="50" r="4" fill="#f5f0ff"/>
+        <path d="M72 49 L76 50.5 L72 52 Z" fill="#d4a017"/>
+        <circle cx="69.5" cy="49.5" r="1" fill="#1a003a"/>
+        <!-- Flame -->
+        <ellipse cx="60" cy="26" rx="5" ry="9" fill="url(#flameG)"/>
+        <ellipse cx="60" cy="27" rx="2.5" ry="5.5" fill="#fff8c0" opacity="0.8"/>
+        <ellipse cx="60" cy="28" rx="1" ry="3" fill="white" opacity="0.9"/>
+        <!-- Corner decorations -->
+        <circle cx="40" cy="35" r="2" fill="#B8860B" opacity="0.4"/>
+        <circle cx="80" cy="35" r="2" fill="#B8860B" opacity="0.4"/>
+        <path d="M37 90 Q44 95 40 102" stroke="#B8860B" stroke-width="0.8" stroke-opacity="0.4" fill="none" stroke-linecap="round"/>
+        <path d="M83 90 Q76 95 80 102" stroke="#B8860B" stroke-width="0.8" stroke-opacity="0.4" fill="none" stroke-linecap="round"/>
       </svg>
     </div>
 
@@ -1430,94 +1495,62 @@
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════
-       7. NEIL ANDERSON — RECURSOS
-  ═══════════════════════════════════════════ -->
-  <div id="anderson" class="section-full">
-    <div class="inner">
-      <div class="section-header reveal">
-        <span class="section-icon">🔗</span>
-        <div>
-          <div class="section-title">
-            Dr. Neil T. Anderson — Recursos
-            <small>Libertad en Cristo · Victoria sobre la Oscuridad</small>
-          </div>
-        </div>
-      </div>
-      <div class="gold-rule reveal"></div>
-
-      <div class="cards-grid reveal">
-
-        <div class="card">
-          <span class="card-icon">📗</span>
-          <h3>Victoria sobre la Oscuridad</h3>
-          <p>El libro fundamental de Anderson sobre la identidad en Cristo. Explica cómo una comprensión correcta de quiénes somos en Dios es la base para una vida cristiana libre, victoriosa y fructífera.</p>
-        </div>
-
-        <div class="card">
-          <span class="card-icon">⛓️</span>
-          <h3>Rompiendo las Cadenas</h3>
-          <p>Una guía práctica para encontrar libertad espiritual, derribar fortalezas mentales y caminar en la victoria que Cristo ya ganó. Incluye los «Pasos hacia la Libertad en Cristo».</p>
-        </div>
-
-        <div class="card">
-          <span class="card-icon">☀️</span>
-          <h3>Diariamente en Cristo</h3>
-          <p>Devocional de 365 días con meditaciones centradas en la identidad en Cristo. Una poderosa herramienta para renovar la mente diariamente con las verdades de la Palabra de Dios.</p>
-        </div>
-
-      </div>
-
-      <div class="ext-links reveal" style="margin-top:40px;">
-
-        <a class="ext-btn" href="https://www.freedominchrist.com" target="_blank" rel="noopener">
-          🌐 Freedom in Christ (Inglés) ↗
-        </a>
-
-        <a class="ext-btn" href="https://ficla.org" target="_blank" rel="noopener">
-          🇲🇽 Libertad en Cristo — Latinoamérica ↗
-        </a>
-
-        <a class="ext-btn" href="https://www.biblegateway.com/devotionals/daily-in-christ/" target="_blank" rel="noopener">
-          📅 Daily in Christ (Devocional en línea) ↗
-        </a>
-
-        <a class="ext-btn" href="https://ficla.org/devocional-diariamente-en-cristo/" target="_blank" rel="noopener">
-          🕊️ Diariamente en Cristo (Español) ↗
-        </a>
-
-        <a class="ext-btn" href="https://www.biblegateway.com" target="_blank" rel="noopener">
-          📖 Bible Gateway — RVR1960 ↗
-        </a>
-
-      </div>
-
-      <div class="verse-block reveal" style="margin-top:40px; max-width:680px;">
-        <p class="verse-text">«Y conoceréis la verdad, y la verdad os hará libres.»</p>
-        <div class="verse-ref"><a href="https://www.biblegateway.com/passage/?search=Juan+8%3A32&version=RVR1960" target="_blank" rel="noopener">Juan 8:32 · RVR1960 ↗</a></div>
-      </div>
-    </div>
-  </div>
 
   <!-- ═══════════════════════════════════════════
        FOOTER
   ═══════════════════════════════════════════ -->
   <footer>
     <div class="footer-logo">
-      <svg viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="36" y="60" width="8" height="28" fill="#B8860B" rx="2"/>
-        <ellipse cx="40" cy="48" rx="28" ry="18" fill="#3B0764" opacity="0.9"/>
-        <ellipse cx="40" cy="36" rx="22" ry="16" fill="#5c0f9e" opacity="0.9"/>
-        <ellipse cx="40" cy="24" rx="16" ry="13" fill="#7c1fd4" opacity="0.9"/>
-        <rect x="37" y="28" width="6" height="24" fill="#B8860B" opacity="0.9" rx="1"/>
-        <rect x="29" y="35" width="22" height="6" fill="#B8860B" opacity="0.9" rx="1"/>
-        <ellipse cx="56" cy="18" rx="7" ry="4" fill="#f0eaf8" opacity="0.85" transform="rotate(-20 56 18)"/>
-        <path d="M62 15 Q68 10 66 17 Q63 16 62 15Z" fill="#f0eaf8" opacity="0.85"/>
-        <ellipse cx="40" cy="10" rx="5" ry="8" fill="#e86820" opacity="0.7"/>
-        <ellipse cx="40" cy="10" rx="3" ry="6" fill="#f5c400" opacity="0.8"/>
-        <path d="M36 88 Q30 92 24 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-        <path d="M44 88 Q50 92 56 90" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-        <path d="M40 88 Q40 94 40 96" stroke="#B8860B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="shieldG" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#5c0f9e"/>
+            <stop offset="100%" stop-color="#1A0033"/>
+          </linearGradient>
+          <linearGradient id="crossG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0c040"/>
+            <stop offset="100%" stop-color="#B8860B"/>
+          </linearGradient>
+          <radialGradient id="glowG" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#9B30E8" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <radialGradient id="flameG" cx="50%" cy="80%" r="50%">
+            <stop offset="0%" stop-color="#fff8c0"/>
+            <stop offset="40%" stop-color="#f5c400"/>
+            <stop offset="80%" stop-color="#e86820"/>
+            <stop offset="100%" stop-color="#cc2200" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="goldGlowG" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="1.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Shield -->
+        <path d="M60 8 L100 22 L100 72 Q100 105 60 128 Q20 105 20 72 L20 22 Z"
+              fill="url(#shieldG)" stroke="#B8860B" stroke-width="1.5"/>
+        <path d="M60 16 L93 27 L93 70 Q93 99 60 119 Q27 99 27 70 L27 27 Z"
+              fill="url(#glowG)" stroke="#d4a017" stroke-width="0.8" stroke-opacity="0.5"/>
+        <!-- Cross -->
+        <rect x="56.5" y="28" width="7" height="72" rx="2" fill="url(#crossG)" filter="url(#goldGlowG)"/>
+        <rect x="36" y="52" width="48" height="7" rx="2" fill="url(#crossG)" filter="url(#goldGlowG)"/>
+        <rect x="58.5" y="28" width="2.5" height="72" rx="1" fill="#f0c040" opacity="0.4"/>
+        <rect x="36" y="53.5" width="48" height="2.5" rx="1" fill="#f0c040" opacity="0.4"/>
+        <!-- Dove -->
+        <ellipse cx="60" cy="55" rx="9" ry="5.5" fill="white" opacity="0.92" transform="rotate(-10 60 55)"/>
+        <path d="M52 50 Q58 43 66 47 Q61 52 54 52 Z" fill="white" opacity="0.85"/>
+        <circle cx="68" cy="50" r="4" fill="#f5f0ff"/>
+        <path d="M72 49 L76 50.5 L72 52 Z" fill="#d4a017"/>
+        <circle cx="69.5" cy="49.5" r="1" fill="#1a003a"/>
+        <!-- Flame -->
+        <ellipse cx="60" cy="26" rx="5" ry="9" fill="url(#flameG)"/>
+        <ellipse cx="60" cy="27" rx="2.5" ry="5.5" fill="#fff8c0" opacity="0.8"/>
+        <ellipse cx="60" cy="28" rx="1" ry="3" fill="white" opacity="0.9"/>
+        <!-- Corner decorations -->
+        <circle cx="40" cy="35" r="2" fill="#B8860B" opacity="0.4"/>
+        <circle cx="80" cy="35" r="2" fill="#B8860B" opacity="0.4"/>
+        <path d="M37 90 Q44 95 40 102" stroke="#B8860B" stroke-width="0.8" stroke-opacity="0.4" fill="none" stroke-linecap="round"/>
+        <path d="M83 90 Q76 95 80 102" stroke="#B8860B" stroke-width="0.8" stroke-opacity="0.4" fill="none" stroke-linecap="round"/>
       </svg>
     </div>
 
@@ -1529,16 +1562,6 @@
     <p>
       Todos los versículos bíblicos en <strong>Reina-Valera 1960</strong> (RVR1960).
       Los enlaces a los textos bíblicos abren en <a href="https://www.biblegateway.com" target="_blank" rel="noopener">Bible Gateway</a>.
-      Recursos sobre identidad en Cristo basados en las enseñanzas del Dr. Neil T. Anderson
-      (<a href="https://www.freedominchrist.com" target="_blank" rel="noopener">Freedom in Christ Ministries</a>).
-    </p>
-
-    <div class="footer-divider"></div>
-
-    <p style="font-size:0.72rem; opacity:0.5;">
-      «La esperanza de crecer, de significación y de realización como cristiano<br>
-      se basa en entender quiénes realmente somos — específicamente nuestro ser en Cristo como hijos de Dios.»<br>
-      <em>— Neil T. Anderson</em>
     </p>
   </footer>
 
